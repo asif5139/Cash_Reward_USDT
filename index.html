@@ -9,11 +9,11 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 
-    <title>Earning Technology</title>
+    <title>Cash Reward USDT</title>
 
     
 
-<script src='//libtl.com/sdk.js' data-zone='9801301' data-sdk='show_9801301'></script>
+<script src='//libtl.com/sdk.js' data-zone='9812615' data-sdk='show_9812615'></script>
 
 
     <!-- 2. Telegram Web App Script -->
@@ -200,13 +200,13 @@
 
         <div id="home-view" class="view">
 
-            <div class="header"><h1>Ads Run BD</h1><p>Watch Ads and Earn USTC</p></div>
+            <div class="header"><h1>Cash Reward USDT</h1><p>Watch Ads and Earn USDT</p></div>
 
             <div class="card">
 
                 <h2>Current Balance</h2>
 
-                <div class="balance-amount" id="balanceDisplay">USTC 0.00</div>
+                <div class="balance-amount" id="balanceDisplay">USDT 0.00</div>
 
                 <div class="ad-info-grid">
 
@@ -218,9 +218,9 @@
 
             </div>
 
-            <div class="ad-buttons"><button class="btn" id="rewardedBtn">Watch Ad (+0.20 USTC)</button></div>
+            <div class="ad-buttons"><button class="btn" id="rewardedBtn">Watch Ad (+0.20 USDT)</button></div>
 
-            <button class="btn" id="mainWithdrawBtn" disabled>Reach 10.00 USTC to Withdraw</button>
+            <button class="btn" id="mainWithdrawBtn" disabled>Reach 30.00 USDT to Withdraw</button>
 
         </div>
 
@@ -236,9 +236,9 @@
 
                 <h2>Your Balance</h2>
 
-                <div class="balance-amount" id="withdrawBalanceDisplay">USTC 0.00</div>
+                <div class="balance-amount" id="withdrawBalanceDisplay">USDT 0.00</div>
 
-                <p style="color: var(--tg-theme-hint-color); margin-top: 15px;">Minimum withdrawal is 10.00 USTC.</p>
+                <p style="color: var(--tg-theme-hint-color); margin-top: 15px;">Minimum withdrawal is 30.00 USDT.</p>
 
             </div>
 
@@ -276,7 +276,7 @@
 
                     <div class="ad-info-item"><h3 id="referralCountDisplay">0</h3><p>Total Referrals</p></div>
 
-                    <div class="ad-info-item"><h3 id="referralBonusDisplay">USTC 0.00</h3><p>Referral Earnings</p></div>
+                    <div class="ad-info-item"><h3 id="referralBonusDisplay">USDT 0.00</h3><p>Referral Earnings</p></div>
 
                 </div>
 
@@ -286,7 +286,7 @@
 
                 <h2>Your Referral Link</h2>
 
-                <p>Share this link with your friends. You get 0.5 USTC for each verified friend who joins!</p>
+                <p>Share this link with your friends. You get 0.5 USDT for each verified friend who joins!</p>
 
                 <p id="referralLink" title="Click to copy"></p>
 
@@ -354,25 +354,25 @@
 
             const ADMIN_ID = 7540329987; // EDIT_THIS: Replace with your numeric Telegram User ID.
 
-            const BOT_USERNAME = 'adsrunbd_bot'; // EDIT_THIS: Replace with your bot's username.
+            const BOT_USERNAME = '@Cash_Reward_USDT_bot'; // EDIT_THIS: Replace with your bot's username.
 
-            const WEBAPP_NAME = 'adsrunbd';   // EDIT_THIS: Replace with your web app's short name.
+            const WEBAPP_NAME = 'Cash_Reward_USDT';   // EDIT_THIS: Replace with your web app's short name.
 
             
 
-            const WITHDRAW_THRESHOLD = 10;      // 10 USTC
+            const WITHDRAW_THRESHOLD = 30;      // 30 USDT
 
-            const AD_REWARD_CENTS = 0.20;          // 0.20 USTC = 0.20 cent
+            const AD_REWARD_CENTS = 20;          // 0.20 USDT = 20 cent
 
-            const REFERRAL_BONUS_USDT = 0.5;    // 0.5 USTC
+            const REFERRAL_BONUS_USDT = 0.5;    // 0.5 USDT
 
-            const DAILY_AD_LIMIT = 100;
+            const DAILY_AD_LIMIT = 30;
 
 
 
             // --- App State ---
 
-            // balanceInCents is used to avoid floating point issues. 100 cents = 1 USTC.
+            // balanceInCents is used to avoid floating point issues. 100 cents = 1 USDT.
 
             let state = {
 
@@ -448,13 +448,13 @@
 
                 // Home & Withdraw Views
 
-                balanceDisplay.textContent = `USTC ${balanceInUSDT}`;
+                balanceDisplay.textContent = `USDT ${balanceInUSDT}`;
 
                 adCountDisplay.textContent = state.totalAdCount;
 
                 dailyAdCountDisplay.textContent = `${state.dailyAdCount} / ${DAILY_AD_LIMIT}`;
 
-                withdrawBalanceDisplay.textContent = `USTC ${balanceInUSDT}`;
+                withdrawBalanceDisplay.textContent = `USDT ${balanceInUSDT}`;
 
                 
 
@@ -464,7 +464,7 @@
 
                 const referralBonus = (state.referralCount * REFERRAL_BONUS_USDT).toFixed(2);
 
-                referralBonusDisplay.textContent = `USTC ${referralBonus}`;
+                referralBonusDisplay.textContent = `USDT ${referralBonus}`;
 
 
 
@@ -474,13 +474,13 @@
 
                 mainWithdrawBtn.disabled = !isWithdrawalPossible;
 
-                mainWithdrawBtn.textContent = isWithdrawalPossible ? 'Go to Withdraw' : `Reach ${WITHDRAW_THRESHOLD.toFixed(2)} USTC to Withdraw`;
+                mainWithdrawBtn.textContent = isWithdrawalPossible ? 'Go to Withdraw' : `Reach ${WITHDRAW_THRESHOLD.toFixed(2)} USDT to Withdraw`;
 
                 
 
                 finalWithdrawBtn.disabled = !isWithdrawalPossible;
 
-                finalWithdrawBtn.textContent = isWithdrawalPossible ? `Withdraw ${balanceInUSDT} USTC` : `Minimum ${WITHDRAW_THRESHOLD.toFixed(2)} USTC required`;
+                finalWithdrawBtn.textContent = isWithdrawalPossible ? `Withdraw ${balanceInUSDT} USDT` : `Minimum ${WITHDRAW_THRESHOLD.toFixed(2)} USDT required`;
 
                 
 
@@ -488,7 +488,7 @@
 
                 rewardedBtn.disabled = adLimitReached;
 
-                rewardedBtn.textContent = adLimitReached ? 'Daily Limit Reached' : 'Watch Ad (+0.20 USTC)';
+                rewardedBtn.textContent = adLimitReached ? 'Daily Limit Reached' : 'Watch Ad (+0.20 USDT)';
 
             }
 
@@ -540,7 +540,7 @@
 
                 
 
-                showStatus(`Success! +${(AD_REWARD_CENTS / 100).toFixed(2)} USTC has been added.`, 'success');
+                showStatus(`Success! +${(AD_REWARD_CENTS / 100).toFixed(2)} USDT has been added.`, 'success');
 
                 saveState();
 
@@ -576,7 +576,7 @@
 
                 // The Promise is a simulator for the ad network callback
 
-                Promise.resolve(show_9801301()).then(handleAdSuccess).catch(handleAdError);
+                Promise.resolve(show_9812615()).then(handleAdSuccess).catch(handleAdError);
 
             }
 
@@ -584,15 +584,15 @@
 
             function handleWithdrawal() {
 
-                const balanceInUSTC = (state.balanceInCents / 100).toFixed(2);
+                const balanceInUSDT = (state.balanceInCents / 100).toFixed(2);
 
                 const walletAddress = paymentAddressInput.value.trim();
 
 
 
-                if (parseFloat(balanceInUSTC) < WITHDRAW_THRESHOLD) {
+                if (parseFloat(balanceInUSDT) < WITHDRAW_THRESHOLD) {
 
-                    showStatus(`You need at least ${WITHDRAW_THRESHOLD.toFixed(2)} USTC to withdraw.`, 'error');
+                    showStatus(`You need at least ${WITHDRAW_THRESHOLD.toFixed(2)} USDT to withdraw.`, 'error');
 
                     return;
 
